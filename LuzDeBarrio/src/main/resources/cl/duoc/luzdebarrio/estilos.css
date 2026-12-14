@@ -1,0 +1,87 @@
+.raiz {
+    -fx-background-color: #f7f5f2;
+    -fx-font-family: "Segoe UI";
+}
+
+.titulo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2d2926;
+}
+
+.subtitulo {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #4a4038;
+}
+
+.text-field,
+.combo-box {
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+    -fx-border-color: #c9c1b8;
+    -fx-background-color: white;
+}
+
+.button {
+    -fx-cursor: hand;
+    -fx-padding: 8px 16px;
+    -fx-background-radius: 5px;
+}
+
+.boton-principal {
+    -fx-background-color: #4a4038;
+    -fx-text-fill: white;
+}
+
+.boton-secundario {
+    -fx-background-color: #ddd7d0;
+    -fx-text-fill: #2d2926;
+}
+
+.boton-peligro {
+    -fx-background-color: #9c4a45;
+    -fx-text-fill: white;
+}
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #d9d2ca;
+}
+
+.table-view .column-header {
+    -fx-background-color: #e9e4de;
+}
+
+.mensaje {
+    -fx-text-fill: #75453f;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell.fila-registrado {
+    -fx-background-color: #e8f1f8;
+}
+
+.table-row-cell.fila-en-proceso {
+    -fx-background-color: #fdf2d6;
+}
+
+.table-row-cell.fila-listo {
+    -fx-background-color: #e4f3e8;
+}
+
+.table-row-cell.fila-cerrado {
+    -fx-background-color: #ebe6e1;
+}
+
+.table-row-cell.fila-cerrado .table-cell {
+    -fx-text-fill: #6e665f;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #4a4038;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
