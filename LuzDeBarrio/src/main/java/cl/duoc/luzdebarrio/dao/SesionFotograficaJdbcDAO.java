@@ -28,17 +28,17 @@ public class SesionFotograficaJdbcDAO implements SesionFotograficaDAO {
                     c.codigo AS cliente_codigo,
                     c.nombre AS cliente_nombre,
                     sr.sesion_codigo AS retrato_codigo,
-                    sr.personas_participantes,
-                    sr.fotografias_editadas,
-                    sp.sesion_codigo AS productos_codigo,
-                    sp.productos_fotografiados,
-                    sp.fondos_utilizados
+                    sr.persona_participante,
+                    sr.fotografia_editada,
+                    sp.sesion_codigo AS producto_codigo,
+                    sp.producto_fotografiado,
+                    sp.fondo_utilizado
                 FROM sesion_fotografica sf
                 INNER JOIN cliente c
                     ON sf.cliente_codigo = c.codigo
                 LEFT JOIN sesion_retrato sr
                     ON sf.codigo = sr.sesion_codigo
-                LEFT JOIN sesion_productos sp
+                LEFT JOIN sesion_producto sp
                     ON sf.codigo = sp.sesion_codigo
                 ORDER BY sf.codigo
                 """;
@@ -75,17 +75,17 @@ public class SesionFotograficaJdbcDAO implements SesionFotograficaDAO {
                     c.codigo AS cliente_codigo,
                     c.nombre AS cliente_nombre,
                     sr.sesion_codigo AS retrato_codigo,
-                    sr.personas_participantes,
-                    sr.fotografias_editadas,
-                    sp.sesion_codigo AS productos_codigo,
-                    sp.productos_fotografiados,
-                    sp.fondos_utilizados
+                    sr.persona_participante,
+                    sr.fotografia_editada,
+                    sp.sesion_codigo AS producto_codigo,
+                    sp.producto_fotografiado,
+                    sp.fondo_utilizado
                 FROM sesion_fotografica sf
                 INNER JOIN cliente c
                     ON sf.cliente_codigo = c.codigo
                 LEFT JOIN sesion_retrato sr
                     ON sf.codigo = sr.sesion_codigo
-                LEFT JOIN sesion_productos sp
+                LEFT JOIN sesion_producto sp
                     ON sf.codigo = sp.sesion_codigo
                 WHERE sf.codigo = ?
                 """;
@@ -297,20 +297,20 @@ public class SesionFotograficaJdbcDAO implements SesionFotograficaDAO {
                     fechaRegistro,
                     estado,
                     cliente,
-                    resultado.getInt("personas_participantes"),
-                    resultado.getInt("fotografias_editadas")
+                    resultado.getInt("persona_participante"),
+                    resultado.getInt("fotografia_editada")
             );
         }
 
-        if (resultado.getObject("productos_codigo") != null) {
+        if (resultado.getObject("producto_codigo") != null) {
             return new SesionProductos(
                     codigo,
                     descripcion,
                     fechaRegistro,
                     estado,
                     cliente,
-                    resultado.getInt("productos_fotografiados"),
-                    resultado.getInt("fondos_utilizados")
+                    resultado.getInt("producto_fotografiado"),
+                    resultado.getInt("fondo_utilizado")
             );
         }
 
@@ -329,8 +329,8 @@ public class SesionFotograficaJdbcDAO implements SesionFotograficaDAO {
                     INSERT INTO sesion_retrato
                         (
                             sesion_codigo,
-                            personas_participantes,
-                            fotografias_editadas
+                            persona_participante,
+                            fotografia_editada
                         )
                     VALUES (?, ?, ?)
                     """;
@@ -360,11 +360,11 @@ public class SesionFotograficaJdbcDAO implements SesionFotograficaDAO {
 
         if (sesion instanceof SesionProductos productos) {
             String sql = """
-                    INSERT INTO sesion_productos
+                    INSERT INTO sesion_producto
                         (
                             sesion_codigo,
-                            productos_fotografiados,
-                            fondos_utilizados
+                            producto_fotografiado,
+                            fondo_utilizado
                         )
                     VALUES (?, ?, ?)
                     """;
@@ -408,7 +408,7 @@ public class SesionFotograficaJdbcDAO implements SesionFotograficaDAO {
                 """;
 
         String sqlProductos = """
-                DELETE FROM sesion_productos
+                DELETE FROM sesion_producto
                 WHERE sesion_codigo = ?
                 """;
 

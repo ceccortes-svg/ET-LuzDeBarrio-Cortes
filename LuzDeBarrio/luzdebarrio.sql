@@ -30,8 +30,8 @@ CREATE TABLE sesion_fotografica (
 
 CREATE TABLE sesion_retrato (
                                 sesion_codigo VARCHAR(8) NOT NULL,
-                                personas_participantes INT NOT NULL,
-                                fotografias_editadas INT NOT NULL,
+                                persona_participante INT NOT NULL,
+                                fotografia_editada INT NOT NULL,
 
                                 CONSTRAINT pk_sesion_retrato
                                     PRIMARY KEY (sesion_codigo),
@@ -42,28 +42,28 @@ CREATE TABLE sesion_retrato (
                                         ON DELETE CASCADE,
 
                                 CONSTRAINT chk_personas
-                                    CHECK (personas_participantes BETWEEN 1 AND 8),
+                                    CHECK (persona_participante BETWEEN 1 AND 8),
 
                                 CONSTRAINT chk_fotografias
-                                    CHECK (fotografias_editadas BETWEEN 1 AND 20)
+                                    CHECK (fotografia_editada BETWEEN 1 AND 20)
 );
 
-CREATE TABLE sesion_productos (
+CREATE TABLE sesion_producto (
                                   sesion_codigo VARCHAR(8) NOT NULL,
-                                  productos_fotografiados INT NOT NULL,
-                                  fondos_utilizados INT NOT NULL,
+                                  producto_fotografiado INT NOT NULL,
+                                  fondo_utilizado INT NOT NULL,
 
-                                  CONSTRAINT pk_sesion_productos
+                                  CONSTRAINT pk_sesion_producto
                                       PRIMARY KEY (sesion_codigo),
 
-                                  CONSTRAINT fk_productos_sesion
+                                  CONSTRAINT fk_producto_sesion
                                       FOREIGN KEY (sesion_codigo)
                                           REFERENCES sesion_fotografica(codigo)
                                           ON DELETE CASCADE,
 
-                                  CONSTRAINT chk_productos
-                                      CHECK (productos_fotografiados BETWEEN 1 AND 20),
+                                  CONSTRAINT chk_producto
+                                      CHECK (producto_fotografiado BETWEEN 1 AND 20),
 
-                                  CONSTRAINT chk_fondos
-                                      CHECK (fondos_utilizados BETWEEN 1 AND 4)
+                                  CONSTRAINT chk_fondo
+                                      CHECK (fondo_utilizado BETWEEN 1 AND 4)
 );
