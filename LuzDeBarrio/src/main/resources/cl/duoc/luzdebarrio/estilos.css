@@ -83,5 +83,6 @@
 }
 
 .table-row-cell:selected .table-cell {
-    -fx-text-fill: white;
+    -fx-text-fill: #2d2926;
+    -fx-font-weight: bold;
 }
